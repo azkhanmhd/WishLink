@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WishLink — Free Digital Birthday Surprise Links</title>
+  <meta name="description" content="Create a free, private digital birthday surprise with photos, music, and a candle to blow out. No login required." />
+  <meta name="theme-color" content="#0d0e14" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top-header glass-subtle">
+    <a href="/" class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">WishLink</span>
+    </a>
+    <span class="badge-pill">Free • No Login</span>
+  </header>
+
+  <main class="builder-main landing-layout">
+    <section class="hero-intro">
+      <h1>Send a birthday surprise they’ll actually screen-record ✨</h1>
+      <p class="muted-text">Add photos, pick a vibe &amp; soundtrack, and get a private link in 30 seconds.</p>
+    </section>
+
+    <form id="wishBuilderForm" class="builder-card glass-card" novalidate>
+      <!-- Step 1: Recipient -->
+      <section class="builder-step" data-step="1">
+        <div class="step-label">
+          <span class="step-num">1</span>
+          <h2>Who is it for?</h2>
+        </div>
+
+        <label class="field-label" for="recipientName">Recipient’s Name</label>
+        <div class="input-wrap">
+          <input
+            id="recipientName"
+            name="recipientName"
+            type="text"
+            class="input-field"
+            maxlength="40"
+            placeholder="e.g. Maya, Alex, Bestie..."
+            required
+          />
+          <span id="nameCounter" class="char-counter">0/40</span>
+        </div>
+
+        <label class="field-label">Relationship</label>
+        <div id="relationChips" class="chip-grid" role="radiogroup" aria-label="Relationship">
+          <button type="button" class="chip active" data-relation="bf_gf">BF / GF</button>
+          <button type="button" class="chip" data-relation="bestie">Bestie</button>
+          <button type="button" class="chip" data-relation="friend">Friend</button>
+          <button type="button" class="chip" data-relation="fam">Fam</button>
+          <button type="button" class="chip" data-relation="meme">Meme</button>
+        </div>
+      </section>
+
+      <!-- Step 2: Photos -->
+      <section class="builder-step" data-step="2">
+        <div class="step-label">
+          <span class="step-num">2</span>
+          <h2>Add a Photo <span class="muted-text">(1 max, 5 MB)</span></h2>
+        </div>
+        <p class="helper-text">Auto-compressed &amp; EXIF/GPS stripped in your browser before upload.</p>
+
+        <div id="photoGrid" class="photo-grid">
+          <label id="photoAddTile" class="photo-add-tile" for="photoInput">
+            <span class="plus-icon">+</span>
+            <span>Add Photos</span>
+            <input id="photoInput" type="file" accept="image/jpeg,image/webp" hidden />
+          </label>
+        </div>
+        <p id="photoStatus" class="helper-text"></p>
+      </section>
+
+      <!-- Step 3: Vibe & Music -->
+      <section class="builder-step" data-step="3">
+        <div class="step-label">
+          <span class="step-num">3</span>
+          <h2>Pick a Vibe &amp; Music</h2>
+        </div>
+
+        <div id="vibeGrid" class="vibe-grid" role="radiogroup" aria-label="Vibe and Music">
+          <div class="vibe-card active" data-vibe="polaroid" tabindex="0" role="radio" aria-checked="true">
+            <div class="vibe-info">
+              <strong>Romantic Polaroid</strong>
+              <span class="muted-text">🎵 Lofi</span>
+            </div>
+            <button type="button" class="preview-audio-btn" data-audio="/audio/polaroid-lofi.wav" aria-label="Preview Lofi">▶</button>
+          </div>
+          <div class="vibe-card" data-vibe="y2k" tabindex="0" role="radio" aria-checked="false">
+            <div class="vibe-info">
+              <strong>Retro Y2K Scrapbook</strong>
+              <span class="muted-text">🎵 Hyperpop</span>
+            </div>
+            <button type="button" class="preview-audio-btn" data-audio="/audio/y2k-hyperpop.wav" aria-label="Preview Hyperpop">▶</button>
+          </div>
+          <div class="vibe-card" data-vibe="neon" tabindex="0" role="radio" aria-checked="false">
+            <div class="vibe-info">
+              <strong>Midnight Neon</strong>
+              <span class="muted-text">🎵 Synthwave</span>
+            </div>
+            <button type="button" class="preview-audio-btn" data-audio="/audio/neon-synthwave.wav" aria-label="Preview Synthwave">▶</button>
+          </div>
+          <div class="vibe-card" data-vibe="cinema" tabindex="0" role="radio" aria-checked="false">
+            <div class="vibe-info">
+              <strong>Cinema Story</strong>
+              <span class="muted-text">🎵 Soft Piano</span>
+            </div>
+            <button type="button" class="preview-audio-btn" data-audio="/audio/cinema-piano.wav" aria-label="Preview Soft Piano">▶</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 4: Note & Generate -->
+      <section class="builder-step" data-step="4">
+        <div class="step-label">
+          <span class="step-num">4</span>
+          <h2>Write a Birthday Note</h2>
+        </div>
+
+        <div class="input-wrap">
+          <textarea
+            id="wishMessage"
+            name="message"
+            class="input-field"
+            rows="4"
+            maxlength="500"
+            placeholder="Write something sweet, funny, or unforgettable..."
+          ></textarea>
+          <span id="msgCounter" class="char-counter">0/500</span>
+        </div>
+
+        <label class="consent-row">
+          <input id="rightsCheckbox" type="checkbox" required />
+          <span>I confirm I have permission to share these photos and agree to the <a href="/terms" target="_blank">Terms</a> &amp; <a href="/privacy" target="_blank">Privacy Policy</a>.</span>
+        </label>
+
+        <div id="turnstileMount" class="turnstile-mount"></div>
+
+        <p id="formError" class="error-text hidden" role="alert"></p>
+
+        <button id="generateBtn" type="submit" class="btn-primary btn-lg btn-full">
+          ✨ Generate Surprise Wish Link
+        </button>
+        <p class="privacy-caption">Only people with the link can see it • Deleted after 3 days</p>
+      </section>
+    </form>
+
+    <footer class="site-footer">
+      <a href="/privacy">Privacy</a>
+      <span>•</span>
+      <a href="/terms">Terms</a>
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Floating Dock -->
+  <nav class="mobile-dock glass-subtle" aria-label="Builder steps">
+    <button type="button" class="dock-btn active" data-jump="1">1. Who</button>
+    <button type="button" class="dock-btn" data-jump="2">2. Photos</button>
+    <button type="button" class="dock-btn" data-jump="3">3. Vibe</button>
+    <button type="button" class="dock-btn" data-jump="4">4. Create</button>
+  </nav>
+
+  <!-- Share Modal -->
+  <div id="shareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2 id="shareTitle">Your WishLink is Ready! 🎉</h2>
+        <button id="closeShareModalBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="muted-text">Send this private link to your birthday person:</p>
+
+      <div class="share-link-row">
+        <input id="shareUrlInput" type="text" class="input-field" readonly />
+        <button id="copyLinkBtn" class="btn-primary" type="button">Copy</button>
+      </div>
+
+      <div class="share-actions-grid">
+        <button id="nativeShareBtn" class="btn-secondary hidden" type="button">Share…</button>
+        <a id="whatsappShareBtn" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+
+      <a id="previewWishLink" href="#" target="_blank" class="btn-secondary btn-full">Preview Surprise Page ↗</a>
+
+      <a id="shareCommunityBtn" href="https://discord.gg/wishlink" target="_blank" rel="noopener noreferrer" class="community-card glass-subtle">
+        <span>🎮 Want early access to our upcoming game &amp; new templates?</span>
+        <strong>Join the community →</strong>
+      </a>
+
+      <div class="delete-wish-row">
+        <button id="deleteWishBtn" class="text-btn-danger" type="button">Delete this wish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contact Us — WishLink</title>
+  <meta name="description" content="Contact the WishLink team about abuse reports, photo takedowns, or general inquiries." />
+  <meta name="theme-color" content="#0d0e14" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top-header glass-subtle">
+    <a href="/" class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">WishLink</span>
+    </a>
+    <span class="badge-pill">Free • No Login</span>
+  </header>
+
+  <main class="contact-main">
+    <section class="contact-card glass-card">
+      <h2>Contact WishLink</h2>
+
+      <div class="contact-method">
+        <h3>Email</h3>
+        <a href="mailto:hello@wishlink.app" class="contact-email">hello@wishlink.app</a>
+        <p class="muted-text">Send us your questions, feedback, or abuse reports.</p>
+      </div>
+
+      <div class="contact-method">
+        <h3>Abuse &amp; Photo Takedown</h3>
+        <p>If you need to report a WishLink containing non-consensual imagery, illegal content, or photos you do not have permission to share, please email hello@wishlink.app with a description of the content and the wish link URL. We will review and remove content within 48 hours.</p>
+      </div>
+
+      <div class="contact-method">
+        <h3>General Inquiries</h3>
+        <p>For partnership opportunities, media questions, or platform feedback, please email hello@wishlink.app.</p>
+      </div>
+
+      <form id="inquiryForm" class="inquiry-form" novalidate>
+        <div class="input-wrap">
+          <input
+            type="text"
+            name="name"
+            class="input-field"
+            placeholder="Your Name"
+            maxlength="100"
+            required
+          />
+          <span class="char-counter">0/100</span>
+        </div>
+
+        <div class="input-wrap">
+          <input
+            type="email"
+            name="email"
+            class="input-field"
+            placeholder="your@email.example"
+            maxlength="100"
+            required
+          />
+        </div>
+
+        <div class="input-wrap">
+          <textarea
+            name="message"
+            class="input-field"
+            rows="5"
+            maxlength="500"
+            placeholder="Your message..."
+            required
+          ></textarea>
+          <span class="char-counter">0/500</span>
+        </div>
+
+        <button type="submit" class="btn-primary btn-lg btn-full">Send Inquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/privacy">Privacy</a>
+    <span>•</span>
+    <a href="/terms">Terms</a>
+    <span>•</span>
+    <a href="/contact">Contact</a>
+  </footer>
+
+  <!-- Mobile Bottom Floating Dock -->
+  <nav class="mobile-dock glass-subtle" aria-label="Navigation">
+    <button type="button" class="dock-btn active">Home</button>
+    <button type="button" class="dock-btn">Templates</button>
+    <button type="button" class="dock-btn">Create</button>
+    <button type="button" class="dock-btn">Contact</button>
+  </nav>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

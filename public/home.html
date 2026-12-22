@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WishLink — Free Digital Birthday Surprise Links</title>
+  <meta name="description" content="Create a free, private digital birthday surprise with photos, music, and a candle to blow out. No login required." />
+  <meta name="theme-color" content="#0d0e14" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top-header glass-subtle">
+    <a href="/" class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">WishLink</span>
+    </a>
+    <span class="badge-pill">Free • No Login</span>
+  </header>
+
+  <main class="home-main">
+    <section class="hero-intro">
+      <h1>Send a birthday surprise they'll actually screen-record ✨</h1>
+      <p class="muted-text">Add photos, pick a vibe &amp; soundtrack, and get a private link in 30 seconds.</p>
+    </section>
+
+    <div class="home-features">
+      <section class="home-feature">
+        <h2>Ready in 30 Seconds</h2>
+        <p>Add photos, pick a vibe &amp; soundtrack, and get a private link in 30 seconds.</p>
+      </section>
+      <section class="home-feature">
+        <h2>No Login Required</h2>
+        <p>Share instantly — no account, no password, just a private link.</p>
+      </section>
+      <section class="home-feature">
+        <h2>Private &amp; Secure</h2>
+        <p>Photos are EXIF/GPS stripped. WishLinks auto-expire after 3 days.</p>
+      </section>
+    </div>
+
+    <div class="home-cta">
+      <h2>Create Your WishLink</h2>
+      <a href="/create" class="btn-primary btn-lg btn-full">Start Building →</a>
+      <a href="/templates" class="btn-secondary btn-lg btn-full">Browse Templates →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/privacy">Privacy</a>
+    <span>•</span>
+    <a href="/terms">Terms</a>
+    <span>•</span>
+    <a href="/contact">Contact</a>
+  </footer>
+
+  <!-- Mobile Bottom Floating Dock -->
+  <nav class="mobile-dock glass-subtle" aria-label="Main navigation">
+    <button type="button" class="dock-btn active">WishLink</button>
+    <button type="button" class="dock-btn">Templates</button>
+    <button type="button" class="dock-btn">Create</button>
+    <button type="button" class="dock-btn">Contact</button>
+  </nav>
+
+  <!-- Share Modal (minimal for home) -->
+  <div id="shareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2 id="shareTitle">Your WishLink is Ready! 🎉</h2>
+        <button id="closeShareModalBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="muted-text">Send this private link to your birthday person:</p>
+      <div class="share-link-row">
+        <input id="shareUrlInput" type="text" class="input-field" readonly />
+        <button id="copyLinkBtn" class="btn-primary" type="button">Copy</button>
+      </div>
+      <a id="previewWishLink" href="#" target="_blank" class="btn-secondary btn-full">Preview Surprise Page ↗</a>
+      <div class="delete-wish-row">
+        <button id="deleteWishBtn" class="text-btn-danger" type="button">Delete this wish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

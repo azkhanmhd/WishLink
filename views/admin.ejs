@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title><%= appName %> Admin</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body { min-height: 100vh; padding: 24px; } main { max-width: 1100px; margin: auto; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; }
+    .admin-card { padding: 18px; margin-bottom: 16px; } .admin-row { display:flex; gap:12px; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,.08); padding:12px 0; }
+    .admin-row small { color:#94a3b8; display:block; } .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    input { width:100%; margin:6px 0; } #app { display:none; }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="login" class="admin-card glass-card">
+      <h1>Admin control room</h1><p class="muted-text">Use the three server environment values. They are never stored in this page.</p>
+      <input id="m" class="input-field" type="password" placeholder="M_ADMIN_KEY" autocomplete="off" />
+      <input id="s" class="input-field" type="password" placeholder="S_ADMIN_KEY" autocomplete="off" />
+      <input id="code" class="input-field" type="password" placeholder="EVERYDAY_CODE" autocomplete="off" />
+      <button id="loginBtn" class="btn-primary">Log in</button><p id="loginError" class="text-btn-danger"></p>
+    </section>
+    <section id="app">
+      <div class="admin-grid"><article class="admin-card glass-card"><small>Published cards</small><strong id="published">—</strong></article><article class="admin-card glass-card"><small>Pending reports</small><strong id="pending">—</strong></article></div>
+      <section class="admin-card glass-card"><h2>Reports</h2><div id="reports">Loading…</div></section>
+      <section class="admin-card glass-card"><h2>Recent wishes</h2><div id="wishes">Loading…</div></section>
+    </section>
+  </main>
+  <script>
+    const login = document.querySelector('#login'), app = document.querySelector('#app'), error = document.querySelector('#loginError');
+    let token = sessionStorage.getItem('wishlink_admin_token') || '';
+    const headers = () => ({ Authorization: `Bearer ${token}` });
+    async function api(path, options = {}) { const response = await fetch(path, { ...options, headers: { ...headers(), ...(options.headers || {}) } }); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.error || 'Request failed'); return data; }
+    function esc(value) { const node = document.createElement('span'); node.textContent = value ?? ''; return node.innerHTML; }
+    async function load() {
+      const [stats, reportData, wishData] = await Promise.all([api('/api/admin/stats'), api('/api/admin/reports'), api('/api/admin/wishes')]);
+      document.querySelector('#published').textContent = stats.wishes.published; document.querySelector('#pending').textContent = stats.reports.pending;
+      document.querySelector('#reports').innerHTML = reportData.reports.length ? reportData.reports.map(r => `<div class="admin-row"><div><strong>${esc(r.recipient_name || 'Unknown')}</strong><small>${esc(r.reason || 'No reason')} · ${esc(r.wish_id)}</small></div><div class="actions"><button data-action="unhide" data-id="${r.id}">Keep live</button><button data-action="hide" data-id="${r.id}">Hide</button><button data-action="purge" data-id="${r.id}">Purge</button></div></div>`).join('') : '<p class="muted-text">No pending reports.</p>';
+      document.querySelector('#wishes').innerHTML = wishData.wishes.map(w => `<div class="admin-row"><div><strong>${esc(w.recipient_name)}</strong><small>${esc(w.public_slug)} · ${esc(w.status)} · expires ${new Date(w.expires_at * 1000).toLocaleString()}</small></div><a href="/${esc(w.public_slug)}" target="_blank">Open</a></div>`).join('');
+    }
+    document.querySelector('#loginBtn').addEventListener('click', async () => { token = [document.querySelector('#m').value, document.querySelector('#s').value, document.querySelector('#code').value].join('|'); try { await api('/api/admin/stats'); sessionStorage.setItem('wishlink_admin_token', token); login.style.display='none'; app.style.display='block'; await load(); } catch (e) { error.textContent = e.message; } });
+    document.querySelector('#reports').addEventListener('click', async (event) => { const button = event.target.closest('[data-action]'); if (!button) return; await api(`/api/admin/reports/${button.dataset.id}/resolve`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:button.dataset.action }) }); await load(); });
+    if (token) { login.style.display='none'; app.style.display='block'; load().catch(() => { sessionStorage.removeItem('wishlink_admin_token'); login.style.display='block'; app.style.display='none'; }); }
+  </script>
+</body>
+</html>
