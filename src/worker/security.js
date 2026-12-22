@@ -9,8 +9,8 @@ export function getClientIp(request) {
 export async function verifyTurnstile(token, ip, env) {
   const secret = env.TURNSTILE_SECRET_KEY;
   if (!secret) {
-    // Allow local tests when Turnstile secret is not configured
-    return env.ALLOW_DEV_BYPASS === 'true';
+    // Turnstile is optional. IP/card rate limits still protect the endpoint.
+    return true;
   }
   if (!token || typeof token !== 'string') {
     return false;

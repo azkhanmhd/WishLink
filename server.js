@@ -13,6 +13,7 @@ const dataDir = path.join(projectRoot, 'data');
 const storageDir = path.join(dataDir, 'uploads');
 const databasePath = path.join(dataDir, 'wishlink.sqlite');
 const port = Number(process.env.PORT || 8787);
+const host = process.env.HOST || '0.0.0.0';
 
 await fsp.mkdir(storageDir, { recursive: true });
 const db = new DatabaseSync(databasePath);
@@ -169,10 +170,11 @@ async function serveStatic(request) {
 
 const env = {
   DB: createDbAdapter(db), PHOTOS_BUCKET: bucket, ASSETS: { fetch: serveStatic },
-  APP_NAME: process.env.APP_NAME || 'WishLink', PUBLIC_BASE_URL: process.env.PUBLIC_BASE_URL || `http://127.0.0.1:${port}`,
+  APP_NAME: process.env.APP_NAME || 'WishLink',
+  PUBLIC_BASE_URL: process.env.PUBLIC_BASE_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${port}`,
   COMMUNITY_URL: process.env.COMMUNITY_URL || 'https://discord.gg/wishlink', CONTACT_EMAIL: process.env.CONTACT_EMAIL || 'hello@wishlink.app',
   TURNSTILE_SITE_KEY: process.env.TURNSTILE_SITE_KEY || '1x00000000000000000000AA', TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY || '',
-  ALLOW_DEV_BYPASS: process.env.ALLOW_DEV_BYPASS || 'true', ADMIN_SECRET: process.env.ADMIN_SECRET || '',
+  ADMIN_SECRET: process.env.ADMIN_SECRET || '',
   M_ADMIN_KEY: process.env.M_ADMIN_KEY || '', S_ADMIN_KEY: process.env.S_ADMIN_KEY || '', EVERYDAY_CODE: process.env.EVERYDAY_CODE || '',
   DISCORD_WEBHOOK: process.env.DISCORD_WEBHOOK || '', IP_HASH_SALT: process.env.IP_HASH_SALT || 'wishlink-local-salt',
   STORAGE_CAP_BYTES: process.env.STORAGE_CAP_BYTES || '8589934592', DAILY_WISH_LIMIT: process.env.DAILY_WISH_LIMIT || '1000',
@@ -206,8 +208,8 @@ app.use(async (incoming, response, next) => {
   }
 });
 
-const server = app.listen(port, '127.0.0.1', () => {
-  console.log(`WishLink Express + EJS server running at http://127.0.0.1:${port}`);
+const server = app.listen(port, host, () => {
+  console.log(`WishLink Express + EJS server running at http://${host}:${port}`);
   console.log(`SQLite database: ${databasePath}`);
   console.log(`Local photo storage: ${storageDir}`);
 });
